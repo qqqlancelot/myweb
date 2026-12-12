@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>转转决定</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#242139;background:radial-gradient(#e4dfd4 1px,transparent 1.3px) 0 0/20px 20px,#fffbef;font:16px system-ui,sans-serif}header,main,.row,h2,form,b,button{display:flex;align-items:center}header{justify-content:space-between;padding:18px 6%;background:#fffdf6;border-bottom:2px solid;font-size:22px}b{gap:10px}i{width:35px;height:35px;border:2px solid;border-radius:50%;background:conic-gradient(#ff816b 25%,#ffd655 0 50%,#88dabc 0 75%,#b7a2fc 0);transform:rotate(25deg)}button,input{font:inherit;color:inherit;background:none;border:none;min-width:0}button{cursor:pointer;justify-content:center;gap:8px;font-weight:700}button:hover{filter:brightness(.95);transform:translateY(-1px)}button:disabled{opacity:.55;cursor:default}header button{font-size:15px;border:2px solid;border-radius:30px;padding:8px 16px;background:white}main{max-width:1080px;margin:clamp(30px,6vh,80px) auto;justify-content:space-around;padding:0 24px;gap:6%}section{text-align:center;width:52%}h1{margin:0 auto 26px;font-size:clamp(28px,3vw,40px);display:flex;justify-content:center;align-items:center;gap:8px}#topic{font-weight:900;text-align:center;max-width:85%;border-bottom:2px solid transparent}#topic:focus{outline:none;border-color:#8766e8}label{cursor:pointer;display:flex}.wheel{width:min(88%,450px);margin:auto;position:relative;border:4px solid;border-radius:50%;background:white;box-shadow:0 8px;padding:10px}.wheel:before,.wheel:after{content:'✦';position:absolute;color:#ffce33;-webkit-text-stroke:2px #242139;font-size:54px;left:-12%;top:14%;transform:rotate(-12deg)}.wheel:after{left:101%;top:69%;color:#b399ff}canvas{display:block;width:100%;border-radius:100%;outline:3px solid}.pin,.face{position:absolute;left:50%;transform:translateX(-50%)}.pin{top:-17px;width:12%}.face{top:50%;transform:translate(-50%,-50%);width:19%;border-radius:50%;box-shadow:0 4px;background:white}#spin{width:76%;max-width:350px;margin:34px auto 0;background:#ffda46;border:3px solid;border-radius:50px;font-size:22px;height:61px;box-shadow:0 5px}#spin:active{transform:translateY(4px);box-shadow:none}aside,dialog{background:#fffefa;border:3px solid;border-radius:24px;box-shadow:6px 7px;padding:26px;width:390px;color:inherit}h2{font-size:22px;margin:0 0 20px;gap:10px}small{background:#efe9ff;color:#6845b5;padding:3px 10px;border-radius:18px;font-size:14px}#clear{margin-left:auto;color:#726e80;font-size:14px}.row,form{border:1.6px solid #ccc9cf;border-radius:13px;background:white;padding:0 12px;height:50px;gap:10px}.row+.row{margin-top:10px}.row:focus-within,form:focus-within{border-color:#6441cf}#rows{max-height:362px;overflow:auto}.row span{width:17px;height:17px;border:1.8px solid;border-radius:50%}input{flex:1;font-weight:550}.row button{color:#827d8b;font-size:22px;width:32px;height:38px;font-weight:400}.row button:hover{color:#ce4039}form{margin-top:18px;border:2px dashed #9e88db;background:#f7f3ff;padding-right:6px}form button,dialog button{border-radius:9px;background:#714dde;color:white;padding:8px 14px;font-size:14px}dialog{width:min(86%,370px);text-align:center;overflow-wrap:anywhere}dialog::backdrop{background:#20193577}dialog button{margin:auto}#out{white-space:pre-line;max-height:42vh;overflow:auto;margin-bottom:24px}dialog h2{justify-content:center}.winner{font-size:30px;font-weight:bold;color:#714dde}
+@media(max-width:800px){main{flex-direction:column;gap:35px;padding:0 16px;margin:22px auto 45px}section{width:100%}.wheel{width:min(78vw,365px);padding:7px}.wheel:before,.wheel:after{font-size:32px}aside{width:min(100%,420px);padding:18px}header{padding:12px 5%;font-size:19px}#spin{margin-top:25px;height:52px;font-size:19px}}
+</style>
+<header><b><i></i>转转决定</b><button id="historyBtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2"/></svg>历史记录</button></header>
+<main><section><h1><input id="topic" aria-label="转盘标题" maxlength="40" placeholder="输入标题" style="flex:none"><label for="topic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 17 3l4 4-13 13-5 1zM14 6l4 4"/></svg></label></h1>
+<div class="wheel"><canvas width="1200" height="1200"></canvas>
+<svg class="face" viewBox="0 0 80 80" fill="#242139"><circle cx="40" cy="40" r="38" fill="#fffdf5" stroke="#242139" stroke-width="4"/><ellipse cx="29" cy="34" rx="3.6" ry="7"/><ellipse cx="51" cy="34" rx="3.6" ry="7"/><path d="M28 48Q40 64 52 48" stroke="#242139" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+<svg class="pin" viewBox="0 0 52 64"><path d="M5 29A22 22 0 1 1 47 29L26 60Z" fill="#ff634f" stroke="#242139" stroke-width="4" stroke-linejoin="round"/><circle cx="26" cy="23" r="7" fill="white"/></svg></div>
+<button id="spin"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 10a9 9 0 1 0 0 5M21 3v7h-7"/></svg><span id="caption">开始转动</span></button></section>
+<aside><h2>转盘选项<small id="count"></small><button id="clear">清空</button></h2><div id="rows"></div><form><input id="item" aria-label="新选项" placeholder="输入新选项" maxlength="100" required><button>＋ 添加</button></form></aside></main>
+<dialog><h2 id="heading"></h2><div id="out"></div><button id="ok">知道了</button></dialog>
+<script>
+const $=s=>document.querySelector(s),canvas=$('canvas'),ctx=canvas.getContext('2d'),modal=$('dialog'),colors=['#ff9180','#ffda60','#85dfbd','#86c9ff','#bba4ff','#ffaacf']
+let state={title:'今天吃什么？',list:['火锅','烧烤','寿司','汉堡','披萨','拉面'],past:[]}
+try{state=JSON.parse(localStorage.spinjoy)||state}catch{}
+const list=state.list,save=()=>{try{localStorage.spinjoy=JSON.stringify(state)}catch{}}
+$('#topic').value=state.title
+function resize(){state.title=$('#topic').value;$('#topic').style.width=Math.max(4,[...state.title].reduce((a,c)=>a+(c.charCodeAt(0)>255?1:.6),.25))+'em';save()}
+$('#topic').oninput=resize;resize()
+function draw(offset=0){
+let n=list.length,d=2*Math.PI/n
+ctx.setTransform(1,0,0,1,600,600);ctx.clearRect(-600,-600,1200,1200)
+ctx.lineWidth=6;ctx.strokeStyle=ctx.fillStyle='#242139';ctx.textAlign='center';ctx.textBaseline='middle'
+if(!n){ctx.font='bold 60px sans-serif';ctx.fillText('请添加选项',0,230)}
+list.forEach((v,i)=>{
+ctx.save();ctx.rotate((i-offset)*d);ctx.beginPath();if(n>1)ctx.moveTo(0,0);ctx.arc(0,0,605,-Math.PI/2-d/2,-Math.PI/2+d/2);ctx.closePath();ctx.fillStyle=colors[i%6];ctx.fill();if(n>1)ctx.stroke()
+ctx.translate(0,-385);ctx.rotate((offset-i)*d);ctx.fillStyle='#242139'
+let size=Math.min(68,1150/n);ctx.font='bold '+size+'px sans-serif'
+let t=[...v.trim()];ctx.fillText(t.length>4?t.slice(0,3).join('')+'…':t.join(''),0,0,Math.min(285,1900/n));ctx.restore()})
+$('#count').textContent=n+' 项';$('#spin').disabled=!n||list.some(v=>!v.trim());$('#clear').disabled=!n;save()}
+function render(){ $('#rows').replaceChildren();list.forEach((v,i)=>{
+let row=document.createElement('div');row.className='row';row.innerHTML='<span></span><input maxlength="100"><button>×</button>'
+let [dot,input,btn]=row.children;dot.style.background=colors[i%6];input.value=v;input.setAttribute('aria-label','选项'+(i+1));btn.setAttribute('aria-label','删除选项'+(i+1));input.oninput=()=>{list[i]=input.value;draw()};input.onblur=()=>{if(!input.value.trim()){input.value=list[i]='选项'+(i+1);draw()}};btn.onclick=()=>{list.splice(i,1);render()};$('#rows').append(row)});draw()}
+render()
+$('form').onsubmit=e=>{e.preventDefault();let v=$('#item').value.trim();if(v){list.push(v);$('#item').value='';render();$('#rows').scrollTop=1e6}$('#item').focus()}
+function show(title,value,action){$('#heading').textContent=title;$('#out').textContent=value;$('#out').className=action?'':'winner';$('#ok').textContent=action?'关闭':'就选它！';$('#ok').onclick=()=>modal.close();modal.showModal()}
+$('#historyBtn').onclick=()=>show('历史记录',state.past.join('\n')||'还没有转动记录',true)
+$('#clear').onclick=()=>{show('清空所有选项？','按 Esc 或点击弹窗外取消',true);$('#ok').textContent='确认清空';$('#ok').onclick=()=>{list.length=0;render();modal.close()}}
+modal.onclick=e=>{let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}
+$('#spin').onclick=async()=>{
+let n=list.length,k=Math.floor(Math.random()*n),angle=2160-k*360/n
+$('header').inert=true;$('main').inert=true;$('#caption').textContent='转动中…'
+let anim=canvas.animate([{transform:'rotate(0deg)'},{transform:'rotate('+angle+'deg)'}],{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?100:3500,easing:'cubic-bezier(.15,.65,.12,1)',fill:'forwards'})
+await anim.finished;anim.cancel();draw(k)
+let v=list[k].trim();state.past.unshift(state.title+'　'+v);state.past.length=Math.min(50,state.past.length);save()
+if(modal.open)modal.close();show('🎉 选中了',v);modal.onclose=()=>{modal.onclose=null;draw();$('header').inert=false;$('main').inert=false;$('#caption').textContent='开始转动'}
+}
+</script></html>
