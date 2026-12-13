@@ -1,0 +1,22 @@
+{
+ "name":"算法自习室 · C++",
+ "short_name":"算法自习室",
+ "lang":"zh-CN",
+ "description":"用例题、练习和可操作的推演学习 C++、STL 与算法竞赛。",
+ "id":"./",
+ "start_url":"./",
+ "scope":"./",
+ "display":"standalone",
+ "theme_color":"#146653",
+ "background_color":"#fcfbf6",
+ "icons":[
+  {"src":"icon192.png","sizes":"192x192","type":"image/png"},
+  {"src":"icon512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+ ],
+ "shortcuts":[
+  {"name":"继续学习","url":"./#home"},
+  {"name":"分组短测","url":"./#review"},
+  {"name":"按题意选 STL","url":"./#stl"},
+  {"name":"算法推演室","url":"./#labs"}
+ ]
+}
