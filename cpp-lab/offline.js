@@ -1,8 +1,8 @@
 'use strict'
-// Only the public, self-contained book and its own app icons belong in this cache.
+// Only the public study site, EPUB and app icons belong in this cache.
 const root=self.registration.scope
 const cacheName='cpp-lab:offline:v1:'+root
-const paths=['','manifest.webmanifest','icon192.png','icon512.png']
+const paths=['','manifest.webmanifest','icon192.png','icon512.png','guo.epub']
 const urlFor=name=>new URL(name,root).href
 async function obtain(req,entry){
  const r=await fetch(req,{cache:'no-cache'})
